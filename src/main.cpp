@@ -11,7 +11,7 @@
 #include "Regulador.h"
 #define BOTON 5
 // Pines I2C del LCD (según tu código original: Wire.begin(2, 15))
-#define PIN_SDA 33 // SDA = GPIO2
+#define PIN_SDA 33 // SD = GPIO2
 #define PIN_SCL 27 // SCL = GPIO15
 
 #define LCD_ADDR 0x27 // Dirección I2C del LCD (si no anda, probá 0x3F)
@@ -45,14 +45,14 @@ void loop(void)
     // static uint8_t flag = APAGADO; // 0 = apagada y 1 = prendida
     // int8_t L = estado_botn();
 
-    v2analizador_loop(); // escanea, muestra redes y recomienda canal
+    // v2analizador_loop(); // escanea, muestra redes y recomienda canal
 
     // if (ant == APRETADO && L == SUELTO)
     //     flag = !flag; // apretó y soltó
     // ant = L;          // graias Wels por:
 
-    if (digitalRead(BOTON) == LOW)
-    {
-        regulador_loop();
-    }
+    // if (digitalRead(BOTON) == LOW)
+    // {
+    regulador_loop();
+    // }
 }
